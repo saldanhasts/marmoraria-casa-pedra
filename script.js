@@ -252,3 +252,56 @@ async function init() {
         counters.forEach(animateCounter);
     }
 })();
+
+// ==================================================
+/* Carrossel de produtos (#colecao) */
+(() => {
+    const pc = document.getElementById('pc'); if (!pc) return;
+    const rail = document.getElementById('pcr'), prev = document.getElementById('pcp'), next = document.getElementById('pcn'), bar = document.getElementById('pcbi');
+    const items = [...rail.querySelectorAll('.pi')], tabs = [...pc.querySelectorAll('#pcf button')];
+    const RMm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const beh = RMm ? 'auto' : 'smooth';
+
+    /* imagem ausente: mantém o fundo em tom de pedra no lugar do ícone quebrado */
+    items.forEach(it => { const im = it.querySelector('img'); if (!im) return; const hide = () => { im.style.visibility = 'hidden' }; if (im.complete && !im.naturalWidth && im.getAttribute('src')) hide(); im.addEventListener('error', hide) });
+
+    /* setas + barra de progresso */
+    const step = () => { const v = items.find(i => !i.hidden); return v ? v.offsetWidth + 14 : rail.clientWidth * .8 };
+    const page = () => Math.max(step(), Math.floor(rail.clientWidth / step()) * step());
+    const upd = () => {
+        const max = rail.scrollWidth - rail.clientWidth;
+        prev.disabled = rail.scrollLeft <= 2; next.disabled = rail.scrollLeft >= max - 2;
+        const vis = max > 0 ? rail.clientWidth / rail.scrollWidth : 1;
+        bar.style.width = (max > 0 ? vis + (1 - vis) * (rail.scrollLeft / max) : 1) * 100 + '%';
+    };
+    prev.addEventListener('click', () => rail.scrollBy({ left: -page(), behavior: beh }));
+    next.addEventListener('click', () => rail.scrollBy({ left: page(), behavior: beh }));
+    rail.addEventListener('scroll', () => requestAnimationFrame(upd), { passive: true });
+    rail.addEventListener('keydown', e => { if (e.target !== rail) return; if (e.key === 'ArrowRight') { e.preventDefault(); rail.scrollBy({ left: step(), behavior: beh }) } if (e.key === 'ArrowLeft') { e.preventDefault(); rail.scrollBy({ left: -step(), behavior: beh }) } });
+    new ResizeObserver(upd).observe(rail); upd();
+
+    /* filtros */
+    tabs.forEach(b => b.addEventListener('click', () => {
+        const f = b.dataset.f;
+        tabs.forEach(x => x.setAttribute('aria-pressed', x === b));
+        items.forEach(i => { i.hidden = f !== 'all' && i.dataset.g !== f });
+        rail.scrollTo({ left: 0 }); upd();
+    }));
+
+    /* arrastar com o mouse (desktop) */
+    if (matchMedia('(hover:hover) and (pointer:fine)').matches) {
+        let down = false, sx = 0, sl = 0, moved = false;
+        rail.addEventListener('pointerdown', e => { if (e.button) return; down = true; moved = false; sx = e.clientX; sl = rail.scrollLeft });
+        addEventListener('pointermove', e => { if (!down) return; const dx = e.clientX - sx; if (Math.abs(dx) > 5 && !moved) { moved = true; rail.style.scrollSnapType = 'none'; rail.style.cursor = 'grabbing' } if (moved) rail.scrollLeft = sl - dx });
+        addEventListener('pointerup', () => { if (!down) return; down = false; rail.style.cursor = ''; if (moved) { rail.style.scrollSnapType = ''; const s = step(); rail.scrollTo({ left: Math.round(rail.scrollLeft / s) * s, behavior: beh }) } });
+        rail.addEventListener('click', e => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false } }, true);
+        rail.addEventListener('dragstart', e => e.preventDefault());
+    }
+
+    /* materiais: leva o interesse para a mensagem do WhatsApp (móveis já usam data-p) */
+    rail.addEventListener('click', e => {
+        const a = e.target.closest('.pi[data-m]'); if (!a) return;
+        const CP = window.CP; if (!CP) return;
+        CP.extra = ` (Material de interesse: ${a.dataset.m})`; CP.upd && CP.upd();
+    });
+})();

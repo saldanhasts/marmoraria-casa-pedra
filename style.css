@@ -2680,3 +2680,127 @@
     background: rgba(1, 44, 49, 0.45);
   }
 }
+
+/* ================================================== */
+/* Carrossel de produtos (#colecao) */
+
+.pc { margin-top: clamp(40px, 5vw, 64px) }
+
+.pch {
+  display: flex; justify-content: space-between; align-items: end;
+  gap: 20px; flex-wrap: wrap; margin-bottom: 20px
+}
+
+.pct { font-size: clamp(20px, 2vw, 26px); margin-bottom: 14px }
+
+.pcf { display: flex; gap: 6px; flex-wrap: wrap }
+
+.pcf button {
+  all: unset; cursor: pointer; padding: 8px 16px; border-radius: 999px;
+  font-size: 12.5px; font-weight: 400;
+  box-shadow: inset 0 0 0 1px rgba(29, 36, 38, .2);
+  transition: background .3s, color .3s, box-shadow .3s
+}
+.pcf button:hover { box-shadow: inset 0 0 0 1px var(--teal) }
+.pcf button[aria-pressed="true"] { background: var(--teal); color: #fff; box-shadow: none }
+
+.pcf button:focus-visible,
+.pc .cn button:focus-visible { outline: 2px solid var(--or); outline-offset: 2px }
+
+.pc .cn button:disabled {
+  opacity: .35; cursor: default; background: none; color: inherit;
+  box-shadow: inset 0 0 0 1px rgba(29, 36, 38, .25)
+}
+
+/* trilho: sangra até a borda da tela, como em #obras */
+.pcr {
+  display: flex; gap: 14px; overflow-x: auto;
+  scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain;
+  margin: 0 calc(-1 * clamp(20px, 4vw, 40px));
+  padding: 4px clamp(20px, 4vw, 40px) 6px;
+  scroll-padding: 0 clamp(20px, 4vw, 40px);
+  outline: 0
+}
+.pcr::-webkit-scrollbar { display: none }
+
+.pi {
+  flex: none; width: clamp(220px, 21vw, 280px); scroll-snap-align: start;
+  position: relative; display: flex; flex-direction: column
+}
+.pi[hidden] { display: none }
+
+.pi .im {
+  position: relative; aspect-ratio: 4/5; border-radius: 16px; overflow: hidden;
+  /* fundo "pedra" caso a imagem não exista ainda */
+  background: radial-gradient(120% 80% at 20% 10%, #fbfaf7 0%, #e3d9ca 55%, #cbbfae 100%)
+}
+
+.pi img { width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--e) }
+
+.pi .tg {
+  margin-top: 12px; font-size: 10.5px; font-weight: 500;
+  letter-spacing: .18em; text-transform: uppercase; color: var(--or)
+}
+
+.pi h4 {
+  margin: 4px 0; font-size: 18px; font-weight: 400;
+  letter-spacing: -.01em; line-height: 1.2; transition: color .3s
+}
+
+.pi p { font-size: 13px; color: var(--mute); line-height: 1.5 }
+
+.pi .go {
+  position: absolute; right: 12px; bottom: 12px; width: 38px; height: 38px;
+  border-radius: 50%; display: grid; place-items: center; font-size: 14px;
+  color: var(--ink); background: rgba(251, 250, 247, .92);
+  transition: transform .45s var(--e), background .3s, color .3s, box-shadow .3s
+}
+
+.pi:focus-visible { outline: 2px solid var(--or); outline-offset: 4px; border-radius: 16px }
+
+@media(hover:hover) {
+  .pi:hover img { transform: scale(1.05) }
+  .pi:hover h4 { color: var(--teal) }
+  .pi:hover .go { background: var(--or); color: var(--deep); transform: rotate(-45deg) }
+}
+
+/* barra de progresso */
+.pcb {
+  height: 2px; margin-top: 22px; background: rgba(29, 36, 38, .12);
+  border-radius: 2px; overflow: hidden
+}
+.pcb i {
+  display: block; height: 100%; width: 0; background: var(--teal);
+  border-radius: 2px; transition: width .2s linear
+}
+
+@media(max-width:700px) {
+  .pi { width: 68vw }
+  .pc .cn { display: none }
+}
+
+@media (prefers-reduced-motion:reduce) {
+  .pi img, .pi .go, .pcb i { transition: none }
+}
+
+/* Menu: item "Produtos" sem quebrar o header em telas médias */
+.hdr nav a {
+  white-space: nowrap
+}
+
+.hdr .bar>.bt {
+  flex: none;
+  white-space: nowrap
+}
+
+@media (min-width:1001px) and (max-width:1240px) {
+  .hdr nav a {
+    padding: 8px 10px;
+    font-size: 13px
+  }
+
+  .hdr .bar {
+    gap: 12px
+  }
+}
+

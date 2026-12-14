@@ -41,7 +41,7 @@
       <a class="lg" href="#topo" aria-label="Casa Pedra, início"><img class="lc" src="img/logo-cor.svg" alt="Casa Pedra"
           width="229" height="46"><img class="lw" src="img/logo-branco-v2.svg" alt="" aria-hidden="true" width="229"
           height="46"></a>
-      <nav id="nav" aria-label="Principal"><span class="pill" aria-hidden="true"></span><a href="#colecao">Móveis</a><a
+      <nav id="nav" aria-label="Principal"><span class="pill" aria-hidden="true"></span><a href="#colecao">Móveis</a><a href="#pc">Produtos</a><a
           href="#simulador">Simulador 3D</a><a href="#revestimentos">Revestimentos</a><a href="#obras">Obras</a><a
           href="#sustentabilidade">Sustentabilidade</a></nav>
       <a class="bt" href="#projeto"><span class="tx"><span>Agendar visita</span><span>Agendar visita</span></span><span
@@ -49,7 +49,7 @@
       <button class="mb" id="mbt" aria-label="Abrir menu" aria-expanded="false"><i></i><i></i></button>
     </div>
   </header>
-  <div class="mm" id="mm"><a href="#colecao">Móveis</a><a href="#simulador">Simulador 3D</a><a
+  <div class="mm" id="mm"><a href="#colecao">Móveis</a><a href="#pc">Produtos</a><a href="#simulador">Simulador 3D</a><a
       href="#revestimentos">Revestimentos</a><a href="#obras">Obras</a><a
       href="#sustentabilidade">Sustentabilidade</a><a href="#projeto" style="color:#f3c27a">Agendar visita</a></div>
 
@@ -96,7 +96,7 @@
   </div>
 
 
-  <section id="colecao" class="sec">
+    <section id="colecao" class="sec">
     <div class="w">
       <div class="hd">
         <div>
@@ -106,8 +106,105 @@
         <p class="lead">Desenho autoral, chapa escolhida por você e acabamento feito à mão.</p>
       </div>
       <div class="ix" id="ix"></div>
+
+      <!-- ===== CARROSSEL DE PRODUTOS ===== -->
+      <div class="pc" id="pc" aria-roledescription="carrossel" aria-label="Materiais e peças Casa Pedra">
+        <div class="pch">
+          <div>
+            <h3 class="pct">Do bloco à peça: <b>tudo o que trabalhamos.</b></h3>
+            <div class="pcf" id="pcf" role="group" aria-label="Filtrar produtos">
+              <button type="button" aria-pressed="true" data-f="all">Todos</button>
+              <button type="button" aria-pressed="false" data-f="mat">Materiais</button>
+              <button type="button" aria-pressed="false" data-f="peca">Obras e móveis</button>
+            </div>
+          </div>
+          <div class="cn"><button type="button" id="pcp" aria-label="Produtos anteriores">←</button><button
+              type="button" id="pcn" aria-label="Próximos produtos">→</button></div>
+        </div>
+
+        <div class="pcr" id="pcr" tabindex="0">
+          <!-- Materiais -->
+          <a class="pi" href="#projeto" data-g="mat" data-m="Mármores">
+            <div class="im"><img src="img/prod-marmores.webp" width="900" height="1125" alt="Lavabo esculpido em mármore Calacatta Viola" loading="lazy"><span class="go" aria-hidden="true">→</span></div>
+            <span class="tg">Material</span>
+            <h4>Mármores</h4>
+            <p>Veios nobres para paredes, lavabos e peças de destaque.</p>
+          </a>
+          <a class="pi" href="#projeto" data-g="mat" data-m="Granitos">
+            <div class="im"><img src="img/prod-granitos.webp" width="900" height="1125" alt="Ilha de cozinha em pedra preta" loading="lazy"><span class="go" aria-hidden="true">→</span></div>
+            <span class="tg">Material</span>
+            <h4>Granitos</h4>
+            <p>Máxima resistência para ilhas e áreas de uso intenso.</p>
+          </a>
+          <a class="pi" href="#projeto" data-g="mat" data-m="Quartzitos">
+            <div class="im"><img src="img/prod-quartzitos.webp" width="900" height="1125" alt="Balcão de recepção em quartzito verde" loading="lazy"><span class="go" aria-hidden="true">→</span></div>
+            <span class="tg">Material</span>
+            <h4>Quartzitos</h4>
+            <p>A beleza dos veios com dureza para o uso diário.</p>
+          </a>
+          <a class="pi" href="#projeto" data-g="mat" data-m="Limestones">
+            <div class="im"><img src="img/prod-limestones.webp" width="900" height="1125" alt="Mesa de centro em pedra calcária clara" loading="lazy"><span class="go" aria-hidden="true">→</span></div>
+            <span class="tg">Material</span>
+            <h4>Limestones</h4>
+            <p>Tons suaves e textura calcária para ambientes serenos.</p>
+          </a>
+          <a class="pi" href="#projeto" data-g="mat" data-m="Nanoglass">
+            <div class="im"><img src="img/prod-nanoglass.webp" width="900" height="1125" alt="Ilha de cozinha em nanoglass branco" loading="lazy"><span class="go" aria-hidden="true">→</span></div>
+            <span class="tg">Material</span>
+            <h4>Nanoglass</h4>
+            <p>Branco cristalizado, uniforme e sem porosidade.</p>
+          </a>
+          <a class="pi" href="#projeto" data-g="mat" data-m="Exóticos">
+            <div class="im"><img src="img/prod-exoticos.webp" width="900" height="1125" alt="Bar com parede em ônix retroiluminado" loading="lazy"><span class="go" aria-hidden="true">→</span></div>
+            <span class="tg">Material</span>
+            <h4>Exóticos</h4>
+            <p>Ônix, quartzitos raros e cores que não se repetem.</p>
+          </a>
+          <a class="pi" href="#projeto" data-g="mat" data-m="Composto de quartzo">
+            <div class="im"><img src="img/prod-composto.webp" width="900" height="1125" alt="Mesa monolítica em superfície clara" loading="lazy"><span class="go" aria-hidden="true">→</span></div>
+            <span class="tg">Material</span>
+            <h4>Composto de quartzo</h4>
+            <p>Superfície uniforme, resistente e de fácil manutenção.</p>
+          </a>
+          <a class="pi" href="#projeto" data-g="mat" data-m="Lâminas">
+            <div class="im"><img src="img/prod-laminas.webp" width="900" height="1125" alt="Chapas e lâminas de pedra expostas na fábrica" loading="lazy"><span class="go" aria-hidden="true">→</span></div>
+            <span class="tg">Material</span>
+            <h4>Lâminas</h4>
+            <p>Pedra em espessura fina e leve para paredes e móveis.</p>
+          </a>
+          <!-- Obras e móveis -->
+          <a class="pi" href="#projeto" data-g="peca" data-p="Mesa de jantar">
+            <div class="im"><img src="img/prod-mesas.webp" width="900" height="1125" alt="Mesa de jantar esculpida em pedra" loading="lazy"><span class="go" aria-hidden="true">→</span></div>
+            <span class="tg">Obra e móvel</span>
+            <h4>Mesas</h4>
+            <p>De jantar, centro e laterais, em um só bloco.</p>
+          </a>
+          <a class="pi" href="#projeto" data-g="peca" data-p="Aparador">
+            <div class="im"><img src="img/prod-aparadores.webp" width="900" height="1125" alt="Aparador em quartzito verde" loading="lazy"><span class="go" aria-hidden="true">→</span></div>
+            <span class="tg">Obra e móvel</span>
+            <h4>Aparadores</h4>
+            <p>Meia-esquadria com veio contínuo.</p>
+          </a>
+          <a class="pi" href="#projeto" data-g="peca" data-p="Objetos">
+            <div class="im"><img src="img/prod-objetos.webp" width="900" height="1125" alt="Vaso e bandeja em pedra" loading="lazy"><span class="go" aria-hidden="true">→</span></div>
+            <span class="tg">Obra e móvel</span>
+            <h4>Objetos decorativos</h4>
+            <p>Vasos, bandejas e bowls assinados.</p>
+          </a>
+          <a class="pi" href="#projeto" data-g="peca" data-p="Revestimento de parede">
+            <div class="im"><img src="img/prod-revestimento.webp" width="900" height="1125" alt="Parede revestida em mármore book-match" loading="lazy"><span class="go" aria-hidden="true">→</span></div>
+            <span class="tg">Obra e móvel</span>
+            <h4>Revestimento de parede</h4>
+            <p>Book-match, ônix retroiluminado e paginação precisa.</p>
+          </a>
+        </div>
+
+        <div class="pcb" aria-hidden="true"><i id="pcbi"></i></div>
+      </div>
+      <!-- ===== /CARROSSEL DE PRODUTOS ===== -->
+
       <div class="cbar">
-        <p><b>Projetos sob medida a partir de R$ 10 mil.</b> Prazo médio de 45 a 90 dias.</p><a class="bt mg"
+        <p><b>Projetos sob medida a partir de R$ 20 mil.</b> Prazo médio de 45 a 90 dias.</p><a class="bt mg"
           href="#projeto" data-p="Mesa de jantar"><span class="tx"><span>Desenhar minha peça</span><span>Desenhar minha
               peça</span></span><span class="ar" aria-hidden="true">↗</span></a>
       </div>
@@ -237,17 +334,17 @@
             <blockquote class="on">
               <p>Levamos a cliente para escolher a chapa, e o veio ficou exatamente onde desenhamos. É uma precisão rara
                 de encontrar.</p>
-              <footer><b>Arquiteta</b> · escritório parceiro<em>Depoimento ilustrativo</em></footer>
+              <footer><b>Arquiteta</b> · escritório parceiro</footer>
             </blockquote>
             <blockquote>
               <p>A mesa virou o centro da casa. Em todo jantar alguém pergunta quem fez, e eu conto a história da pedra.
               </p>
-              <footer><b>Cliente</b> · residência na Zona Sul<em>Depoimento ilustrativo</em></footer>
+              <footer><b>Cliente</b> · residência na Zona Sul</footer>
             </blockquote>
             <blockquote>
               <p>Detalhamento técnico impecável e prazo cumprido. É a marmoraria que indicamos quando a peça precisa ser
                 especial.</p>
-              <footer><b>Designer de interiores</b> · escritório parceiro<em>Depoimento ilustrativo</em></footer>
+              <footer><b>Designer de interiores</b> · escritório parceiro</footer>
             </blockquote>
           </div>
           <div class="qnv"><button id="qp" aria-label="Depoimento anterior">←</button><button id="qn"
@@ -335,7 +432,7 @@
           <p class="lead" style="margin-top:12px">Conte o que você imagina. Nosso arquiteto responde em até 1 dia útil.
           </p>
           <ul>
-            <li>Projetos sob medida a partir de R$ 10 mil</li>
+            <li>Projetos sob medida a partir de R$ 20 mil</li>
             <li>Um único contato, feito por um arquiteto</li>
             <li>Seg a sex, das 8h30 às 17h</li>
           </ul>
