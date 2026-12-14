@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100"><g transform="translate(0,0) scale(1.0)">
+ <defs><clipPath id="cls"><polygon points="10,42 48,9.7 48,92 10,92"/></clipPath><clipPath id="crs"><polygon points="52,9.7 90,42 90,92 52,92"/></clipPath></defs>
+ <polygon points="10,42 48,9.7 48,92 10,92" fill="#02575f"/><polygon points="52,9.7 90,42 90,92 52,92" fill="#02575f"/>
+ <g clip-path="url(#cls)" fill="none" stroke-linecap="round">
+  <path d="M6 79 C 18 78, 24 64, 33 58 S 44 49, 50 46" stroke="#ec8d00" stroke-width="3.2"/>
+  <path d="M6 89 C 22 88, 32 76, 40 70 S 47 65, 50 64" stroke="#e74429" stroke-width="1.6"/>
+ </g>
+ <g clip-path="url(#crs)" fill="none" stroke-linecap="round">
+  <path d="M94 79 C 82 78, 76 64, 67 58 S 56 49, 50 46" stroke="#ec8d00" stroke-width="3.2"/>
+  <path d="M94 89 C 78 88, 68 76, 60 70 S 53 65, 50 64" stroke="#e74429" stroke-width="1.6"/>
+ </g></g></svg>
